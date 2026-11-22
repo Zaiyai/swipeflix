@@ -1,4 +1,4 @@
-import { Stack } from "expo-router";
+import { Stack, Redirect } from "expo-router";
 import { ThemeProvider } from "../theme/ThemeProvider";
 import { useFonts, BebasNeue_400Regular } from "@expo-google-fonts/bebas-neue";
 import { SpaceGrotesk_700Bold, SpaceGrotesk_600SemiBold } from "@expo-google-fonts/space-grotesk";
@@ -24,9 +24,8 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider>
+      <Redirect href="/join-room" />
       <Stack />
     </ThemeProvider>
   );
-
-  return <Stack />;
 }
