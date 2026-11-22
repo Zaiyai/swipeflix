@@ -6,7 +6,6 @@ import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import {
-  Alert,
   Animated,
   Modal,
   Platform,
@@ -105,11 +104,15 @@ export default function LobbyScreen() {
   };
 
   const handleStartSwiping = () => {
-    try {
-      router.push("/swiping" as any);
-    } catch {
-      Alert.alert("Starting Session", "Host is starting the watch party swiping session!");
-    }
+    router.push({
+      pathname: "/swiping" as any,
+      params: {
+        code: roomCode,
+        nick: userNick,
+        limit: deckSize.toString(),
+        mode: gameMode,
+      },
+    });
   };
 
   const handleLeaveRoom = () => {
