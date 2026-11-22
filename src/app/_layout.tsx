@@ -1,10 +1,9 @@
 import { BebasNeue_400Regular, useFonts } from "@expo-google-fonts/bebas-neue";
 import { Inter_400Regular } from "@expo-google-fonts/inter";
 import { SpaceGrotesk_600SemiBold, SpaceGrotesk_700Bold } from "@expo-google-fonts/space-grotesk";
-import { Redirect, Stack } from "expo-router";
+import { Stack } from "expo-router";
 import { ActivityIndicator, View } from "react-native";
 import { ThemeProvider } from "../theme/ThemeProvider";
-
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
@@ -24,8 +23,7 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider>
-      <Redirect href="/join-room" />
-      <Stack screenOptions={{ headerShown: false }}/>
+      <Stack screenOptions={{ headerShown: false }} />
     </ThemeProvider>
   );
 }
