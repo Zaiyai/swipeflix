@@ -1,9 +1,9 @@
-import { Stack, Redirect } from "expo-router";
-import { ThemeProvider } from "../theme/ThemeProvider";
-import { useFonts, BebasNeue_400Regular } from "@expo-google-fonts/bebas-neue";
-import { SpaceGrotesk_700Bold, SpaceGrotesk_600SemiBold } from "@expo-google-fonts/space-grotesk";
+import { BebasNeue_400Regular, useFonts } from "@expo-google-fonts/bebas-neue";
 import { Inter_400Regular } from "@expo-google-fonts/inter";
-import { View, ActivityIndicator } from "react-native";
+import { SpaceGrotesk_600SemiBold, SpaceGrotesk_700Bold } from "@expo-google-fonts/space-grotesk";
+import { Redirect, Stack } from "expo-router";
+import { ActivityIndicator, View } from "react-native";
+import { ThemeProvider } from "../theme/ThemeProvider";
 
 
 export default function RootLayout() {
@@ -25,7 +25,7 @@ export default function RootLayout() {
   return (
     <ThemeProvider>
       <Redirect href="/join-room" />
-      <Stack />
+      <Stack screenOptions={{ headerShown: false }}/>
     </ThemeProvider>
   );
 }
