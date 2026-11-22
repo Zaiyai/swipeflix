@@ -4,7 +4,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Alert,
   Animated,
@@ -29,7 +29,12 @@ interface Player {
 export default function LobbyScreen() {
   const { colors, typography } = useTheme();
   const insets = useSafeAreaInsets();
-  const params = useLocalSearchParams<{ code?: string; nick?: string }>();
+  const params = useLocalSearchParams<{
+    code?: string;
+    nick?: string;
+    limit?: string;
+    mode?: string;
+  }>();
 
   const roomCode = params.code || "FLIX-8429";
   const userNick = params.nick || "Alex";
@@ -39,11 +44,11 @@ export default function LobbyScreen() {
   const [headerCopied, setHeaderCopied] = useState(false);
   const [showExitModal, setShowExitModal] = useState(false);
 
-  const deckSize = 20;
-  const gameMode = "first-match"; // "first-match" or "all-deck"
+  const deckSize = params.limit ? parseInt(params.limit, 10) || 20 : 20;
+  const gameMode = params.mode === "all-deck" ? "all-deck" : "first-match";
 
   // Pulse animation for live status dots
-  const pulseAnim = useRef(new Animated.Value(1)).current;
+  const [pulseAnim] = useState(() => new Animated.Value(1));
 
   useEffect(() => {
     const animation = Animated.loop(
@@ -88,12 +93,15 @@ export default function LobbyScreen() {
   };
 
   const handleHostControls = () => {
-    Alert.alert(
-      "Deck Rules & Win Conditions",
-      `• Deck Size: ${deckSize} Movies (Trending TMDB Premiere Deck)\n• Resolution Mode: ${
-        gameMode === "first-match" ? "Unanimous Sprint (Instant win when everyone likes)" : "All Deck Marathon"
-      }`
-    );
+    router.push({
+      pathname: "/rules",
+      params: {
+        code: roomCode,
+        nick: userNick,
+        limit: deckSize.toString(),
+        mode: gameMode,
+      },
+    });
   };
 
   const handleStartSwiping = () => {
