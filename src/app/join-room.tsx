@@ -1,18 +1,20 @@
 // Join Session Screen – faithful React Native port of sample.ts JoinScreen
 // Route: /join-room
-
-import React, { useState } from "react";
+import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import Octicons from '@expo/vector-icons/Octicons';
+import { router } from "expo-router";
+import { useState } from "react";
 import {
-  View,
+  Alert,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
   Text,
   TextInput,
-  Pressable,
-  StyleSheet,
-  ScrollView,
-  Platform,
-  Alert,
+  View,
 } from "react-native";
-import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "../theme/ThemeProvider";
 
@@ -212,7 +214,7 @@ export default function JoinRoomScreen() {
                     { color: colors.primaryContainer },
                   ]}
                 >
-                  📋 Paste Code
+                  <Octicons name="paste" size={16} style={styles.pasteBtnIcon} /> Paste Code
                 </Text>
               </Pressable>
             </View>
@@ -282,9 +284,7 @@ export default function JoinRoomScreen() {
             ]}
           >
             <View style={styles.recentLeft}>
-              <Text style={[styles.recentIcon, { color: colors.primaryContainer }]}>
-                🕐
-              </Text>
+              <FontAwesome6 name="clock-rotate-left" size={16} style={[styles.recentIcon, { color: colors.primaryContainer }]} />
               <View>
                 <Text style={styles.recentTitle}>Recent Room</Text>
                 <Text style={styles.recentSub}>FLIX-8429 • Movie Night</Text>
@@ -329,7 +329,7 @@ export default function JoinRoomScreen() {
                 { fontFamily: typography.headlineLg.fontFamily },
               ]}
             >
-              ↳ ENTER LOBBY
+              <Ionicons name="enter-outline" size={24} style={styles.enterIcon} /> ENTER LOBBY
             </Text>
           </Pressable>
 
@@ -359,9 +359,7 @@ export default function JoinRoomScreen() {
               pressed && { opacity: 0.9, transform: [{ scale: 0.98 }] },
             ]}
           >
-            <Text style={[styles.createIcon, { color: colors.primaryContainer }]}>
-              ＋
-            </Text>
+            <FontAwesome6 name="plus" size={24} style={[styles.createIcon, { color: colors.primaryContainer }]} />
             <Text
               style={[
                 styles.createBtnText,
@@ -522,6 +520,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
+  },
+  pasteBtnIcon: {
+    fontSize: 16,
+  },
+  enterIcon: {
+    fontSize: 24,
   },
   pasteBtnText: {
     fontSize: 12,
