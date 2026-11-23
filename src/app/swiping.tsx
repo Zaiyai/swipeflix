@@ -75,7 +75,12 @@ export default function SwipingScreen() {
   const { colors, typography } = useTheme();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
-  const params = useLocalSearchParams<{ code?: string; nick?: string }>();
+  const params = useLocalSearchParams<{
+    code?: string;
+    nick?: string;
+    limit?: string;
+    mode?: string;
+  }>();
 
   const roomCode = params.code || "FLIX-8429";
   const userNick = params.nick || "Alex";
@@ -151,10 +156,24 @@ export default function SwipingScreen() {
         easing: Easing.out(Easing.quad),
         useNativeDriver: false,
       }).start(() => {
+        if (direction === "watch") {
+          // Unanimous match reached – celebrate on the results screen.
+          panX.setValue(0);
+          router.push({
+            pathname: "/results",
+            params: {
+              code: roomCode,
+              nick: userNick,
+              limit: params.limit,
+              mode: params.mode,
+            },
+          });
+          return;
+        }
         resetCard();
       });
     },
-    [cardWidth, panX, resetCard, width]
+    [cardWidth, panX, params.limit, params.mode, resetCard, roomCode, userNick, width]
   );
 
   const panResponder = useMemo(
