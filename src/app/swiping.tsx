@@ -594,9 +594,11 @@ export default function SwipingScreen() {
                   <View style={styles.backTopBar}>
                     <Pressable
                       onPress={toggleFlip}
+                      accessibilityRole="button"
+                      accessibilityLabel="Flip back to movie poster"
                       style={({ pressed }) => [
                         styles.detailsPill,
-                        pressed && { opacity: 0.8 },
+                        pressed && { opacity: 0.8, transform: [{ scale: 0.97 }] },
                       ]}
                     >
                       <MaterialIcons
@@ -633,6 +635,7 @@ export default function SwipingScreen() {
 
                   {/* Scrollable details */}
                   <ScrollView
+                    key={movie.id}
                     style={styles.backScroll}
                     contentContainerStyle={styles.backScrollContent}
                     showsVerticalScrollIndicator={false}
@@ -642,7 +645,14 @@ export default function SwipingScreen() {
                       <View style={styles.backTitleRow}>
                         <Text
                           numberOfLines={2}
-                          style={[styles.backTitle, { fontFamily: bebas }]}
+                          style={[
+                            styles.backTitle,
+                            {
+                              fontFamily: bebas,
+                              fontSize: cardWidth < 340 ? 26 : 30,
+                              lineHeight: cardWidth < 340 ? 28 : 32,
+                            },
+                          ]}
                         >
                           {movie.title}
                         </Text>
@@ -685,6 +695,22 @@ export default function SwipingScreen() {
                             {movie.runtime}
                           </Text>
                         </View>
+                      </View>
+
+                      {/* Full genre list */}
+                      <View style={styles.backGenreRow}>
+                        {movie.genres.map((genre) => (
+                          <View key={genre} style={styles.genrePill}>
+                            <Text
+                              style={[
+                                styles.genreText,
+                                { fontFamily: spaceSemibold },
+                              ]}
+                            >
+                              {genre}
+                            </Text>
+                          </View>
+                        ))}
                       </View>
                     </View>
 
@@ -805,6 +831,17 @@ export default function SwipingScreen() {
                         ))}
                       </View>
                     </View>
+
+                    {/* TMDB attribution (spec §7) */}
+                    <Text
+                      style={[
+                        styles.tmdbAttribution,
+                        { fontFamily: inter },
+                      ]}
+                    >
+                      This product uses the TMDB API but is not endorsed or
+                      certified by TMDB.
+                    </Text>
                   </ScrollView>
 
                   {/* Bottom hints */}
@@ -1135,7 +1172,6 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFill,
     borderRadius: 24,
     overflow: "hidden",
-    backfaceVisibility: "hidden",
   },
   frontPressable: {
     flex: 1,
@@ -1306,16 +1342,16 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     overflow: "hidden",
     padding: 16,
-    backfaceVisibility: "hidden",
   },
   backBgTint: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: "rgba(18,20,20,0.4)",
+    backgroundColor: "rgba(18,20,20,0.55)",
   },
   backTopBar: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    gap: 6,
     paddingBottom: 8,
     borderBottomWidth: 1,
     borderBottomColor: "rgba(255,255,255,0.05)",
@@ -1331,6 +1367,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(52,53,53,0.8)",
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.1)",
+    flexShrink: 1,
   },
   detailsPillText: {
     fontSize: 11,
@@ -1349,6 +1386,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(41,42,42,0.9)",
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.1)",
+    flexShrink: 0,
   },
   connectedText: {
     fontSize: 11,
@@ -1361,7 +1399,8 @@ const styles = StyleSheet.create({
     zIndex: 20,
   },
   backScrollContent: {
-    paddingVertical: 8,
+    paddingTop: 8,
+    paddingBottom: 12,
     gap: 12,
   },
   backTitleRow: {
@@ -1398,6 +1437,13 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: "rgba(255,255,255,0.7)",
   },
+  backGenreRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: 6,
+    marginTop: 8,
+  },
   ratingGrid: {
     flexDirection: "row",
     gap: 8,
@@ -1423,7 +1469,8 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   ratingCardInfo: {
-    flexShrink: 1,
+    flex: 1,
+    minWidth: 0,
   },
   ratingScoreRow: {
     flexDirection: "row",
@@ -1526,6 +1573,15 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: "rgba(255,255,255,0.9)",
     fontWeight: "500",
+  },
+  tmdbAttribution: {
+    fontSize: 9,
+    lineHeight: 13,
+    color: "rgba(255,255,255,0.35)",
+    textAlign: "center",
+    letterSpacing: 0.2,
+    paddingHorizontal: 8,
+    paddingTop: 2,
   },
   backHints: {
     zIndex: 20,
