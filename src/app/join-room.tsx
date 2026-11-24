@@ -6,7 +6,9 @@ import Octicons from '@expo/vector-icons/Octicons';
 import { router } from "expo-router";
 import { useState } from "react";
 import {
-  Alert,
+  Animated,
+  Easing,
+  Modal,
   Platform,
   Pressable,
   ScrollView,
@@ -18,6 +20,21 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "../theme/ThemeProvider";
 
+const HELP_STEPS = [
+  {
+    title: "Join or Create a Room",
+    description: "Enter a shared room code and nickname, or host a new party.",
+  },
+  {
+    title: "Swipe Movie Posters",
+    description: "Swipe right to match, left to pass, or tap to flip for details.",
+  },
+  {
+    title: "Instant Match Party",
+    description: "When everyone swipes right on the same movie, it's a match.",
+  },
+];
+
 export default function JoinRoomScreen() {
   const { colors, typography } = useTheme();
   const insets = useSafeAreaInsets();
@@ -25,13 +42,16 @@ export default function JoinRoomScreen() {
   const [code, setCode] = useState("");
   const [nick, setNick] = useState("");
 
+  const [showHelp, setShowHelp] = useState(false);
+  const [helpAnim] = useState(() => new Animated.Value(0));
+
   const initialChar = (nick.trim().charAt(0) || "?").toUpperCase();
 
   const handleJoin = (targetCode?: string) => {
     const cleanCode = (targetCode ?? code).trim().toUpperCase();
     if (!cleanCode) return;
-    // Navigate to lobby with the room code
-    router.push({ pathname: "/lobby", params: { code: cleanCode, nick: nick.trim() || "Guest Explorer" } });
+    // Joiners land in the guest lobby (host-only controls hidden)
+    router.push({ pathname: "/guest-lobby", params: { code: cleanCode, nick: nick.trim() || "Guest Explorer" } });
   };
 
   const handlePaste = async () => {
@@ -44,12 +64,32 @@ export default function JoinRoomScreen() {
     router.push({ pathname: "/lobby", params: { code: newCode, nick: nick.trim() || "Guest Explorer" } });
   };
 
-  const handleHelp = () => {
-    Alert.alert(
-      "About Swipeflix",
-      "Swipeflix is a movie matching game. Share a code, swipe together with friends, and find what to watch!"
-    );
+  const openHelp = () => {
+    setShowHelp(true);
+    helpAnim.setValue(0);
+    Animated.timing(helpAnim, {
+      toValue: 1,
+      duration: 200,
+      easing: Easing.out(Easing.ease),
+      useNativeDriver: true,
+    }).start();
   };
+
+  const closeHelp = () => {
+    Animated.timing(helpAnim, {
+      toValue: 0,
+      duration: 160,
+      easing: Easing.in(Easing.ease),
+      useNativeDriver: true,
+    }).start(({ finished }) => {
+      if (finished) setShowHelp(false);
+    });
+  };
+
+  const helpScale = helpAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0.95, 1],
+  });
 
   return (
     <View style={[styles.root, { backgroundColor: colors.surface }]}>
@@ -77,14 +117,17 @@ export default function JoinRoomScreen() {
             SWIPEFLIX
           </Text>
 
-          {/* Help Button */}
+          {/* Help & Info Trigger (top-left per 5.7) */}
           <Pressable
-            onPress={handleHelp}
-            style={[
+            onPress={openHelp}
+            style={({ pressed }) => [
               styles.helpBtn,
               { backgroundColor: colors.surfaceContainerHigh + "99" },
+              pressed && { opacity: 0.8 },
             ]}
+            accessibilityRole="button"
             accessibilityLabel="Help & Info"
+            hitSlop={8}
           >
             <Text style={[styles.helpIcon, { color: colors.onSurfaceVariant }]}>?</Text>
           </Pressable>
@@ -376,6 +419,133 @@ export default function JoinRoomScreen() {
           </Text>
         </View>
       </ScrollView>
+
+      {/* ─── HELP & INFO MODAL (5.7) ─── */}
+      <Modal
+        visible={showHelp}
+        transparent
+        animationType="none"
+        statusBarTranslucent
+        onRequestClose={closeHelp}
+      >
+        <Animated.View style={[styles.helpBackdrop, { opacity: helpAnim }]}>
+          {/* Tapping the scrim dismisses the modal */}
+          <Pressable
+            style={StyleSheet.absoluteFill}
+            onPress={closeHelp}
+            accessibilityRole="button"
+            accessibilityLabel="Close Help & Info"
+          />
+
+          <Animated.View
+            style={[
+              styles.helpCard,
+              {
+                backgroundColor: colors.surfaceContainer,
+                borderColor: colors.outlineVariant + "33",
+                opacity: helpAnim,
+                transform: [{ scale: helpScale }],
+              },
+            ]}
+          >
+            {/* Header */}
+            <View style={styles.helpHeader}>
+              <Text
+                accessibilityRole="header"
+                style={[
+                  styles.helpTitle,
+                  {
+                    color: "#ffffff",
+                    fontFamily: typography.headlineLg.fontFamily,
+                  },
+                ]}
+              >
+                HOW SWIPEFLIX WORKS
+              </Text>
+              <Pressable
+                onPress={closeHelp}
+                style={({ pressed }) => [
+                  styles.helpCloseBtn,
+                  { backgroundColor: colors.surfaceContainerHigh },
+                  pressed && { opacity: 0.7 },
+                ]}
+                accessibilityRole="button"
+                accessibilityLabel="Close"
+                hitSlop={8}
+              >
+                <Ionicons name="close" size={18} color={colors.onSurface} />
+              </Pressable>
+            </View>
+
+            {/* 3-Step Guide */}
+            <View style={styles.helpSteps}>
+              {HELP_STEPS.map((step, index) => (
+                <View key={step.title} style={styles.helpStep}>
+                  <View
+                    style={[
+                      styles.helpStepBadge,
+                      {
+                        backgroundColor: colors.surfaceContainerHigh,
+                        borderColor: colors.primaryContainer + "4D",
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.helpStepNum,
+                        {
+                          color: colors.primaryContainer,
+                          fontFamily: typography.headlineLg.fontFamily,
+                        },
+                      ]}
+                    >
+                      {`0${index + 1}`}
+                    </Text>
+                  </View>
+                  <View style={styles.helpStepCopy}>
+                    <Text
+                      style={[
+                        styles.helpStepTitle,
+                        { fontFamily: typography.headlineSm.fontFamily },
+                      ]}
+                    >
+                      {step.title}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.helpStepDesc,
+                        { fontFamily: typography.bodyMd.fontFamily },
+                      ]}
+                    >
+                      {step.description}
+                    </Text>
+                  </View>
+                </View>
+              ))}
+            </View>
+
+            {/* Primary CTA */}
+            <Pressable
+              onPress={closeHelp}
+              style={({ pressed }) => [
+                styles.helpCta,
+                { backgroundColor: colors.primaryContainer },
+                pressed && { opacity: 0.9, transform: [{ scale: 0.98 }] },
+              ]}
+              accessibilityRole="button"
+            >
+              <Text
+                style={[
+                  styles.helpCtaText,
+                  { fontFamily: typography.headlineLg.fontFamily },
+                ]}
+              >
+                GOT IT, LET&apos;S WATCH
+              </Text>
+            </Pressable>
+          </Animated.View>
+        </Animated.View>
+      </Modal>
     </View>
   );
 }
@@ -399,6 +569,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    gap: 12,
   },
   brandText: {
     fontSize: 30,
@@ -673,5 +844,101 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: "rgba(255,255,255,0.5)",
     marginTop: 4,
+  },
+
+  /* ── Help & Info Modal (5.7) ── */
+  helpBackdrop: {
+    flex: 1,
+    backgroundColor: "rgba(0, 0, 0, 0.75)",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 20,
+  },
+  helpCard: {
+    width: "100%",
+    maxWidth: 380,
+    borderRadius: 16,
+    borderWidth: 1,
+    padding: 24,
+    gap: 20,
+    ...Platform.select({
+      ios: {
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 16 },
+        shadowOpacity: 0.55,
+        shadowRadius: 28,
+      },
+      android: {
+        elevation: 20,
+      },
+    }),
+  },
+  helpHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+  },
+  helpTitle: {
+    flex: 1,
+    fontSize: 22,
+    letterSpacing: 1.2,
+    textTransform: "uppercase",
+  },
+  helpCloseBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  helpSteps: {
+    gap: 16,
+  },
+  helpStep: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 12,
+  },
+  helpStepBadge: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  helpStepNum: {
+    fontSize: 20,
+    lineHeight: 22,
+    letterSpacing: 0.5,
+  },
+  helpStepCopy: {
+    flex: 1,
+    gap: 2,
+  },
+  helpStepTitle: {
+    fontSize: 15,
+    color: "#ffffff",
+    lineHeight: 20,
+  },
+  helpStepDesc: {
+    fontSize: 13,
+    color: "rgba(255,255,255,0.65)",
+    lineHeight: 18,
+  },
+  helpCta: {
+    width: "100%",
+    paddingVertical: 13,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 2,
+  },
+  helpCtaText: {
+    color: "#ffffff",
+    fontSize: 20,
+    letterSpacing: 1.5,
+    textTransform: "uppercase",
   },
 });

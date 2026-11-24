@@ -5,7 +5,7 @@
 **Theme:** Dark Mode, High Contrast Cinematic (#121414, #e50914)  
 **Typography:** Bebas Neue (Headings / Display) & Inter (UI / Body / Metadata)  
 **Target Form Factor:** Mobile App (React Native / Expo — iOS, Android, Mobile Web)  
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** Living Specification  
 
 ---
@@ -80,9 +80,9 @@ The typography pairs an authoritative, film-poster display face (**Bebas Neue**)
 | **Display XL** | Bebas Neue | `40px` – `48px` | 700 | Uppercase (+1px) | Winner celebration headline ("IT'S A MATCH!") |
 | **Display L** | Bebas Neue | `32px` – `36px` | 700 | Uppercase (+1px) | Room Access Code (`FLIX-8429`), Movie Title on Poster Card |
 | **Brand Wordmark** | Bebas Neue | `24px` | 700 | Uppercase (+1.5px) | Top Navigation Bar Brand Wordmark (`SWIPEFLIX`) |
-| **Heading M** | Bebas Neue | `20px` – `22px` | 700 | Uppercase (+0.8px) | Section Headers ("WATCH PARTY", "OR HOST A PARTY"), Primary Button Labels ("START SWIPING →", "CREATE A ROOM") |
+| **Heading M** | Bebas Neue | `20px` – `22px` | 700 | Uppercase (+0.8px) | Section Headers ("WATCH PARTY", "OR HOST A PARTY", "HOW SWIPEFLIX WORKS"), Primary Button Labels ("START SWIPING →", "CREATE A ROOM", "GOT IT, LET'S WATCH") |
 | **Title S** | Inter | `16px` | 600 | Normal | Modal titles ("Leave Room?"), Runner-up film titles |
-| **Body M** | Inter | `14px` | 400 | Normal (1.5 line-height) | Card back synopsis, settings descriptive helper text |
+| **Body M** | Inter | `14px` | 400 | Normal (1.5 line-height) | Card back synopsis, settings descriptive helper text, modal step descriptions |
 | **Button / Action** | Inter | `13px` | 600 | Normal | Secondary action chips ("Tap to Copy Link", "Host Controls", "Flip ℹ") |
 | **Badge / Caption** | Inter | `12px` | 600 | Uppercase (+0.5px) | Header pills (`#FLIX-8429`, `5/8`), Player names under cinema seats |
 | **Overline / Micro** | Inter | `10px` – `11px` | 600 / 500 | Uppercase (+1px) | Field category labels ("ROOM ACCESS CODE", "NICKNAME"), TMDB legal attribution disclaimer |
@@ -159,6 +159,18 @@ Positioned floating or anchored at the viewport bottom:
   - Compact horizontal cards sorted by vote count (e.g., `#2 Dune: Part Two — 4/5 votes`).
   - Progress bar visualizing relative group favorability.
 
+### 5.7 Help & Info Modal (Join Room)
+An interactive onboarding and rules modal triggered from the Join Room screen header:
+- **Trigger:** Circular `?` icon button positioned in the top-left header of the Join Room screen.
+- **Container:** Centered dark charcoal modal card (`bg-surface-container`, `rounded-2xl`, `border-subtle`) over a backdrop-blurred scrim (`backdrop-filter: blur(8px)`, `rgba(0, 0, 0, 0.75)`).
+- **Header:** `"HOW SWIPEFLIX WORKS"` in Bebas Neue (`22px`, uppercase) paired with a top-right `✕` close button.
+- **Content (3-Step Guide):**
+  1. **Join or Create a Room:** Enter a shared room code and nickname, or host a new party.
+  2. **Swipe Movie Posters:** Swipe right to match, left to pass, or tap to flip for details.
+  3. **Instant Match Party:** When everyone swipes right on the same movie, it's a match.
+- **Primary CTA:** Full-width crimson button (`#e50914`) labeled `"GOT IT, LET'S WATCH"` in Bebas Neue.
+- **Dismissal:** Closes via the `✕` button, the primary CTA button, or tapping outside the modal card on the backdrop.
+
 ---
 
 ## 6. Interaction, Gestures & Motion Principles
@@ -176,9 +188,9 @@ Positioned floating or anchored at the viewport bottom:
 ### 6.2 3D Card Flip
 - Tap anywhere on card poster or click `FLIP ℹ` executes a $180^\circ$ Y-axis 3D flip transform (`perspective: 1000px`, duration `300ms`, cubic-bezier `(0.4, 0, 0.2, 1)`).
 
-### 6.3 Exit Confirmation Dialog
-- Backdrop blur overlay (`backdrop-filter: blur(8px)` over `rgba(0, 0, 0, 0.75)`).
-- Modal sheet sliding up from bottom with destructive crimson "Leave Room" action and neutral "Stay" cancel option.
+### 6.3 Exit Confirmation Dialog & Help Modal Transitions
+- **Exit Confirmation Dialog:** Backdrop blur overlay (`backdrop-filter: blur(8px)` over `rgba(0, 0, 0, 0.75)`). Modal sheet sliding up from bottom with destructive crimson "Leave Room" action and neutral "Stay" cancel option.
+- **Help & Info Modal:** Centered fade and subtle scale-in transition (`opacity: 0 → 1`, `scale: 0.95 → 1`, `200ms` ease-out) over the same backdrop blur scrim.
 
 ---
 
@@ -194,6 +206,6 @@ Positioned floating or anchored at the viewport bottom:
 
 - [x] **Tokens Loaded:** Surface hex values (`#121414`, `#1b1c1c`, `#222425`), Crimson Red (`#e50914`).
 - [x] **Fonts Integrated:** Bebas Neue (`@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap')`).
-- [x] **Component Library:** Top navigation bar, cinema armchair seating row, dual-sided flip swipe card, modal sheet.
+- [x] **Component Library:** Top navigation bar, cinema armchair seating row, dual-sided flip swipe card, modal sheet, Help & Info onboarding modal.
 - [x] **Accessibility:** All body copy exceeds WCAG AA contrast against dark surfaces (`text-white` or `text-white/70`).
 - [x] **Zero Green Rule:** Replaced all extraneous green accent badges with neutral slate grays, reserving crimson `#e50914` for matches and identity.
