@@ -4,7 +4,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   Animated,
   Modal,
@@ -16,6 +16,7 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import CopyLinkToast from "../components/CopyLinkToast";
 import { useTheme } from "../theme/ThemeProvider";
 
 interface Player {
@@ -39,9 +40,8 @@ export default function LobbyScreen() {
   const userNick = params.nick || "Alex";
   const userInitial = (userNick.trim().charAt(0) || "A").toUpperCase();
 
-  const [copied, setCopied] = useState(false);
-  const [headerCopied, setHeaderCopied] = useState(false);
   const [showExitModal, setShowExitModal] = useState(false);
+  const [copyToast, setCopyToast] = useState({ visible: false, trigger: 0 });
 
   const deckSize = params.limit ? parseInt(params.limit, 10) || 20 : 20;
   const gameMode = params.mode === "all-deck" ? "all-deck" : "first-match";
@@ -70,26 +70,21 @@ export default function LobbyScreen() {
 
   const players: Player[] = [
     { name: userNick, initial: userInitial, isHost: true, status: "Host" },
-    { name: "Jordan", initial: "J", isHost: false, status: "Ready" },
-    { name: "Sam", initial: "S", isHost: false, status: "Ready" },
-    { name: "Maya", initial: "M", isHost: false, status: "Ready" },
+    // { name: "Jordan", initial: "J", isHost: false, status: "Ready" },
+    // { name: "Sam", initial: "S", isHost: false, status: "Ready" },
+    // { name: "Maya", initial: "M", isHost: false, status: "Ready" },
   ];
 
-  const copyLink = () => {
+  const copyLink = useCallback(() => {
     if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(roomCode).catch(() => {});
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2200);
-  };
+    setCopyToast((current) => ({ visible: true, trigger: current.trigger + 1 }));
+  }, [roomCode]);
 
-  const copyHeaderRoom = () => {
-    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(roomCode).catch(() => {});
-    }
-    setHeaderCopied(true);
-    setTimeout(() => setHeaderCopied(false), 2000);
-  };
+  const dismissCopyToast = useCallback(() => {
+    setCopyToast((current) => ({ ...current, visible: false }));
+  }, []);
 
   const handleHostControls = () => {
     router.push({
@@ -153,7 +148,7 @@ export default function LobbyScreen() {
           <View style={styles.headerRight}>
             {/* Copy Room Pill */}
             <Pressable
-              onPress={copyHeaderRoom}
+              onPress={copyLink}
               style={({ pressed }) => [
                 styles.headerRoomPill,
                 {
@@ -174,7 +169,7 @@ export default function LobbyScreen() {
                 {roomCode}
               </Text>
               <Ionicons
-                name={headerCopied ? "checkmark" : "copy-outline"}
+                name="copy-outline"
                 size={14}
                 color="rgba(255, 255, 255, 0.6)"
               />
@@ -205,7 +200,7 @@ export default function LobbyScreen() {
                   { fontFamily: typography.bodyMd.fontFamily },
                 ]}
               >
-                4/4
+                {players.length}/8
               </Text>
             </View>
 
@@ -291,11 +286,7 @@ export default function LobbyScreen() {
                   pressed && { opacity: 0.9, transform: [{ scale: 0.98 }] },
                 ]}
               >
-                <Ionicons
-                  name={copied ? "checkmark" : "copy-outline"}
-                  size={18}
-                  color="#ffffff"
-                />
+                <Ionicons name="copy-outline" size={18} color="#ffffff" />
                 <Text
                   style={[
                     styles.copyLinkBtnText,
@@ -303,7 +294,7 @@ export default function LobbyScreen() {
                   ]}
                   numberOfLines={1}
                 >
-                  {copied ? "Link Copied!" : "Tap to Copy Link"}
+                  Tap to Copy Link
                 </Text>
               </Pressable>
 
@@ -434,7 +425,7 @@ export default function LobbyScreen() {
                     { fontFamily: typography.bodyMd.fontFamily },
                   ]}
                 >
-                  4 of 8 Ready
+                  {players.length} of 8 Ready
                 </Text>
               </View>
             </View>
@@ -528,7 +519,7 @@ export default function LobbyScreen() {
                 </View>
               ))}
 
-              {/* Open Invite Seat (Seat 5) */}
+              {/* Open Invite Seat (Seat {players.length + 1}) */}
               <Pressable
                 onPress={copyLink}
                 style={({ pressed }) => [
@@ -603,7 +594,7 @@ export default function LobbyScreen() {
                     { fontFamily: typography.bodyMd.fontFamily },
                   ]}
                 >
-                  Seat 5
+                  Seat {players.length + 1}
                 </Text>
                 <Text
                   style={[
@@ -780,6 +771,12 @@ export default function LobbyScreen() {
           </View>
         </View>
       </Modal>
+
+      <CopyLinkToast
+        visible={copyToast.visible}
+        trigger={copyToast.trigger}
+        onDismiss={dismissCopyToast}
+      />
     </View>
   );
 }
