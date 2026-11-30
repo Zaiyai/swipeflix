@@ -4,7 +4,7 @@
 **Design System:** Cinematic Immersive  
 **Theme:** Dark Mode, High Contrast Cinematic (#121414, #e50914)  
 **Typography:** Bebas Neue (Headings / Display) & Inter (UI / Body / Metadata)  
-**Target Form Factor:** Mobile App (React Native / Expo — iOS, Android, Mobile Web)  
+**Target Form Factor:** Web app (Next.js — responsive desktop, tablet and mobile browsers)  
 **Version:** 1.1  
 **Status:** Living Specification  
 
@@ -92,7 +92,7 @@ The typography pairs an authoritative, film-poster display face (**Bebas Neue**)
 ## 4. Layout, Grids & Spatial Geometry
 
 ### 4.1 Viewport Container & Shell
-- **Max Width:** `390px` to `430px` (optimized for modern iPhone & Android mobile viewports, centered with subtle outer glow when rendered in responsive desktop shells).
+- **Max Width:** `390px` to `430px` (optimized for mobile browser viewports, centered with subtle outer glow when rendered in responsive desktop shells).
 - **Global Page Padding:** Horizontal `16px` to `20px` gutter; top safe area `12px` to `16px`; bottom dock safe area `20px` to `24px`.
 - **Corner Radii (`roundness`):**
   - **Cards & Posters:** `rounded-2xl` (`16px`) to `rounded-3xl` (`24px`).
@@ -176,7 +176,7 @@ An interactive onboarding and rules modal triggered from the Join Room screen he
 ## 6. Interaction, Gestures & Motion Principles
 
 ### 6.1 Swiping Dynamics
-- **Gestures:** Smooth spring physics powered by `react-native-gesture-handler` and `react-native-reanimated`.
+- **Gestures:** Smooth spring physics driven by Pointer Events and CSS transforms/transitions.
 - **Card Rotation:** Proportional angular tilt ($\pm 12^\circ$) tied to horizontal drag distance.
 - **Thresholds:**
   - Drag $> 120\text{px}$ or velocity $> 800\text{px/s}$ triggers commit.

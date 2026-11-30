@@ -1,8 +1,7 @@
 {
-  "/page": "app/page.js",
   "/join-room/page": "app/join-room/page.js",
   "/guest-lobby/page": "app/guest-lobby/page.js",
   "/lobby/page": "app/lobby/page.js",
-  "/swiping/page": "app/swiping/page.js",
-  "/results/page": "app/results/page.js"
+  "/results/page": "app/results/page.js",
+  "/swiping/page": "app/swiping/page.js"
 }

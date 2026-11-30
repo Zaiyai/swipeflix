@@ -40,8 +40,8 @@ Swipeflix is a Tinder-style movie matchmaking game for groups of friends. Everyo
 
 ## Tech stack (decided)
 
-- **Client:** React Native with Expo (managed workflow) and Expo Router. Targets web, iOS and Android from one codebase.
-- **Gestures and animation:** react-native-gesture-handler and react-native-reanimated (both support web).
+- **Client:** Next.js web app using the App Router and TypeScript.
+- **Gestures and animation:** Pointer Events and CSS transforms/transitions, working with mouse, trackpad and touch.
 - **Backend:** Supabase.
   - Realtime and Presence for lobby membership, vote events and active-player tracking.
   - Anonymous auth for guest identity.
@@ -57,10 +57,10 @@ Hobby or portfolio project. Non-commercial, so the free TMDB tier is fine. No ad
 ## Open questions (not yet decided)
 
 1. **Ties and multiple matches.** In "play through all N" mode, two movies can both be unanimous, and ranked lists can tie. A tiebreak rule is needed, for example earliest unanimous match, then TMDB popularity.
-2. **Dropout vs. backgrounding.** On mobile, switching apps briefly looks like leaving. Add a grace period (suggested 30 to 60 seconds) before dropping someone.
+2. **Dropout vs. backgrounding.** Switching browser tabs or minimizing the window briefly looks like leaving. Add a grace period (suggested 30 to 60 seconds) before dropping someone.
 3. **Deck quality.** Use the movie-only trending endpoint. Decide how to handle duplicates, unreleased titles, region and language.
 4. **Single remaining player.** If everyone else drops out, one player "matches" everything they like. Set a minimum number of active players, or end the game.
-5. **Web gesture feel.** Test Reanimated and Gesture Handler swipes with mouse drag and trackpads.
+5. **Gesture feel.** Test pointer-drag swipes with mouse, trackpad and touch input.
 
 ## Explicit non-goals (for now)
 

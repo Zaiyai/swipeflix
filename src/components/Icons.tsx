@@ -1,5 +1,4 @@
 // Material Icons component using Google Material Symbols font via CDN
-// This replaces @expo/vector-icons for the web
 
 import React from "react";
 
@@ -32,7 +31,7 @@ export function MaterialIcon({ name, size = 24, color, className = "", style }: 
   );
 }
 
-// Ionicons-equivalent using Material Symbols with specific name mappings
+// Material Symbols mappings for common icon names
 const ioniconsToMaterial: Record<string, string> = {
   "enter-outline": "login",
   "copy-outline": "content_copy",

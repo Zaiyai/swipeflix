@@ -321,7 +321,7 @@ function SwipingContent() {
     router.push(`/lobby?${qs.toString()}`);
   };
 
-  // Interpolations matching RN Animated values
+  // Map drag distance to card rotation and stamp opacity
   const clampedRatio = Math.max(-1, Math.min(1, dragX / Math.max(cardWidth, 1)));
   const rotateDeg = clampedRatio * 12;
   const passStampOpacity = dragX < -30 ? Math.min(1, (-dragX - 30) / 110) : 0;
