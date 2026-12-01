@@ -357,7 +357,7 @@ function SwipingContent() {
           borderBottomColor: "rgba(52,53,53,0.4)",
         }}
       >
-        <div className="h-16 w-full max-w-[448px] mx-auto px-4 flex items-center justify-between gap-2">
+        <div className="h-16 w-full max-w-[448px] lg:max-w-[1200px] mx-auto px-4 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={goToLobby}
@@ -1229,7 +1229,7 @@ function SwipingContent() {
         </div>
 
         {/* CONTROLS DOCK */}
-        <div className="w-full max-w-[448px] mx-auto px-4 pt-3 pb-4 flex flex-col items-center gap-2.5 relative z-20 shrink-0">
+        <div className="w-full max-w-[448px] lg:max-w-[760px] mx-auto px-4 pt-3 pb-4 flex flex-col items-center gap-2.5 relative z-20 shrink-0">
           <div className="flex items-start justify-center gap-6">
             {/* Pass */}
             <button

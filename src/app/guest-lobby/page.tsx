@@ -72,7 +72,7 @@ function GuestLobbyContent() {
           borderBottomColor: colors.surfaceContainerHighest + "66",
         }}
       >
-        <div className="h-16 max-w-[448px] w-full mx-auto px-4 flex items-center justify-between">
+        <div className="h-16 max-w-[448px] lg:max-w-[1200px] w-full mx-auto px-4 flex items-center justify-between">
           {/* Brand Wordmark */}
           <div className="flex items-center">
             <span
@@ -169,8 +169,8 @@ function GuestLobbyContent() {
       </header>
 
       {/* ─── MAIN CONTENT ─── */}
-      <main className="flex-1 overflow-y-auto px-4 pt-[76px] pb-6">
-        <div className="max-w-[448px] w-full mx-auto flex flex-col gap-4 relative">
+      <main className="flex-1 overflow-y-auto px-4 pt-[76px] pb-6 lg:flex lg:flex-col lg:justify-center">
+        <div className="max-w-[448px] lg:max-w-[840px] w-full mx-auto flex flex-col gap-4 relative lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
           {/* Top Ambient Crimson Glow */}
           <div
             className="absolute -top-6 left-1/2 -translate-x-1/2 w-[256px] h-[120px] rounded-full pointer-events-none blur-2xl"
@@ -179,7 +179,7 @@ function GuestLobbyContent() {
 
           {/* ─── 1. ROOM ACCESS CODE HERO CARD ─── */}
           <div
-            className="rounded-2xl p-4 flex flex-col items-center border overflow-hidden relative mt-1"
+            className="rounded-2xl p-4 flex flex-col items-center border overflow-hidden relative mt-1 lg:col-start-1 lg:row-start-1"
             style={{
               backgroundColor: colors.surfaceContainerLow,
               borderColor: colors.surfaceContainerHighest + "99",
@@ -210,9 +210,9 @@ function GuestLobbyContent() {
               className="text-white mb-3"
               style={{
                 fontFamily: typography.headlineLg.fontFamily,
-                fontSize: 36,
-                letterSpacing: "1.5px",
-                lineHeight: "40px",
+                fontSize: 48,
+                letterSpacing: "2px",
+                lineHeight: "52px",
               }}
             >
               {roomCode}
@@ -243,7 +243,7 @@ function GuestLobbyContent() {
 
           {/* ─── 2. RULES PREVIEW (HOST-DEFINED) ─── */}
           <div
-            className="flex items-center justify-between p-3 rounded-xl border relative"
+            className="flex items-center justify-between p-3 rounded-xl border relative lg:col-start-1 lg:row-start-2"
             style={{
               backgroundColor: colors.surfaceContainerLow,
               borderColor: colors.surfaceContainerHighest + "99",
@@ -289,7 +289,7 @@ function GuestLobbyContent() {
 
           {/* ─── 3. WATCH PARTY ATTENDEES (CINEMA ARMCHAIR SEATING) ─── */}
           <div
-            className="rounded-2xl p-4 border overflow-hidden flex flex-col items-center relative"
+            className="rounded-2xl p-4 border overflow-hidden flex flex-col items-center relative lg:col-start-2 lg:row-start-1 lg:row-span-2"
             style={{
               backgroundColor: colors.surfaceContainerLow,
               borderColor: colors.surfaceContainerHighest + "99",
@@ -562,7 +562,7 @@ function GuestLobbyContent() {
           </div>
 
           {/* ─── 4. WAITING FOR HOST STATUS ─── */}
-          <div className="flex flex-col gap-2 pt-1 items-center">
+          <div className="flex flex-col gap-2 pt-1 items-center lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-[480px]">
             <span
               className="text-center"
               style={{

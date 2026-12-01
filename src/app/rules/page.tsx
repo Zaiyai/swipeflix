@@ -134,7 +134,7 @@ function RulesContent() {
           borderBottomColor: colors.surfaceContainerHighest + "66",
         }}
       >
-        <div className="h-16 max-w-[440px] w-full mx-auto px-4 flex items-center justify-between">
+        <div className="h-16 max-w-[440px] lg:max-w-[1200px] w-full mx-auto px-4 flex items-center justify-between">
           {/* Header Left: Back Button + Brand Wordmark */}
           <div className="flex items-center gap-2">
             <button
@@ -239,7 +239,7 @@ function RulesContent() {
 
       {/* ─── MAIN CONTENT ─── */}
       <main className="flex-1 flex flex-col items-center pt-[80px] pb-6 overflow-y-auto">
-        <div className="w-full max-w-[440px] px-4 flex flex-col gap-5">
+        <div className="w-full max-w-[440px] lg:max-w-[880px] px-4 flex flex-col gap-5">
           {/* Section Header */}
           <div className="flex flex-col gap-1 mt-1">
             <h1

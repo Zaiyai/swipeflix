@@ -113,7 +113,7 @@ function ResultsContent() {
           borderBottomColor: "rgba(34,34,34,0.8)",
         }}
       >
-        <div className="h-16 w-full max-w-[448px] mx-auto px-4 flex items-center justify-between gap-2">
+        <div className="h-16 w-full max-w-[448px] lg:max-w-[1200px] mx-auto px-4 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={goToLobby}
@@ -194,7 +194,7 @@ function ResultsContent() {
 
       {/* ─── MAIN CONTENT ─── */}
       <main className="flex-1 overflow-y-auto px-4 pt-[84px] pb-10">
-        <div className="w-full max-w-[448px] mx-auto flex flex-col gap-5 relative">
+        <div className="w-full max-w-[448px] lg:max-w-[960px] mx-auto flex flex-col gap-5 relative lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-8 lg:gap-y-5">
           {/* Subtle cinematic glows */}
           <div
             aria-hidden="true"
@@ -208,7 +208,7 @@ function ResultsContent() {
           />
 
           {/* ─── 1. CELEBRATION HEADER ─── */}
-          <section className="flex flex-col items-center gap-[6px] pt-1 relative z-[1]">
+          <section className="flex flex-col items-center gap-[6px] pt-1 relative z-[1] lg:col-span-2">
             <div
               className="flex items-center gap-[6px] px-[14px] py-1 rounded-full border"
               style={{
@@ -275,7 +275,7 @@ function ResultsContent() {
 
           {/* ─── 2. WINNER SPOTLIGHT CARD ─── */}
           <div
-            className="rounded-[16px] p-[1px] relative z-[1]"
+            className="rounded-[16px] p-[1px] relative z-[1] lg:col-start-1 lg:row-start-2"
             style={{
               background:
                 "linear-gradient(to bottom, rgba(229,9,20,0.6), #282a30, #191b22)",
@@ -510,7 +510,7 @@ function ResultsContent() {
           </div>
 
           {/* ─── 3. ACTIONS ─── */}
-          <div className="flex flex-row gap-3 relative z-[1]">
+          <div className="flex flex-row gap-3 relative z-[1] lg:col-start-1 lg:row-start-3">
             <button
               type="button"
               onClick={goToLobby}
@@ -559,7 +559,7 @@ function ResultsContent() {
           </div>
 
           {/* ─── 4. RUNNER-UP LEADERBOARD ─── */}
-          <section className="flex flex-col gap-3 mt-1 relative z-[1]">
+          <section className="flex flex-col gap-3 mt-1 relative z-[1] lg:col-start-2 lg:row-start-2 lg:row-span-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <MaterialIcon
@@ -745,7 +745,7 @@ function ResultsContent() {
           </section>
 
           {/* ─── 5. TMDB ATTRIBUTION FOOTER ─── */}
-          <footer className="flex flex-col items-center justify-center gap-2 pt-6 border-t border-[#222222] relative z-[1]">
+          <footer className="flex flex-col items-center justify-center gap-2 pt-6 border-t border-[#222222] relative z-[1] lg:col-span-2">
             <div className="flex items-center justify-center gap-2">
               <MaterialIcon
                 name="verified"

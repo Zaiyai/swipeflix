@@ -79,7 +79,7 @@ export default function JoinRoomPage() {
         className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md"
         style={{ backgroundColor: `${colors.surface}CC` }}
       >
-        <div className="max-w-[448px] mx-auto w-full h-16 px-4 flex items-center justify-between gap-3">
+        <div className="max-w-[448px] lg:max-w-[1200px] mx-auto w-full h-16 px-4 flex items-center justify-between gap-3">
           {/* Brand Wordmark */}
           <span
             className="uppercase font-bold"
@@ -117,9 +117,9 @@ export default function JoinRoomPage() {
       </header>
 
       {/* ─── MAIN CONTENT ─── */}
-      <main className="flex-1 w-full max-w-[448px] mx-auto px-4 pt-[72px] pb-6 flex flex-col gap-4">
+      <main className="flex-1 w-full max-w-[448px] lg:max-w-[1080px] mx-auto px-4 pt-[72px] pb-6 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(420px,480px)] lg:grid-rows-[auto_auto] lg:items-center lg:content-center lg:gap-x-16 lg:gap-y-6 lg:px-8 lg:pt-20 lg:pb-8">
         {/* ─── Title Section ─── */}
-        <div className="flex flex-col items-center mt-2">
+        <div className="flex flex-col items-center mt-2 lg:col-start-1 lg:row-start-1 lg:items-start lg:mt-0">
           {/* Badge pill */}
           <div
             className="px-[10px] py-[2px] rounded-full mb-2"
@@ -154,7 +154,7 @@ export default function JoinRoomPage() {
 
           {/* Subtitle */}
           <p
-            className="text-center mt-1 max-w-[260px]"
+            className="text-center mt-1 max-w-[260px] lg:max-w-[380px] lg:text-left"
             style={{
               color: "rgba(255,255,255,0.6)",
               fontSize: 12,
@@ -166,36 +166,31 @@ export default function JoinRoomPage() {
         </div>
 
         {/* ─── Avatar Section ─── */}
-        <div className="flex flex-col items-center -my-1">
+        <div className="flex flex-col items-center -my-1 lg:col-start-1 lg:row-start-2 lg:items-center">
           <div
-            className="relative w-14 h-14 rounded-full border-2 flex items-center justify-center"
+            className="relative w-16 h-16 lg:w-20 lg:h-20 rounded-full border-2 flex items-center justify-center"
             style={{
               backgroundColor: colors.surfaceContainerHigh,
               borderColor: `${colors.primaryContainer}80`,
             }}
           >
             <span
-              className="font-bold"
+              className="font-bold text-[24px] lg:text-[32px] leading-7 lg:leading-9"
               style={{
                 color: colors.primaryContainer,
                 fontFamily: typography.labelMd.fontFamily,
-                fontSize: 24,
-                lineHeight: "28px",
               }}
             >
               {initialChar}
             </span>
             {/* Face badge */}
             <div
-              className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center"
+              className="absolute -bottom-1 -right-1 w-5 h-5 lg:w-6 lg:h-6 rounded-full flex items-center justify-center"
               style={{ backgroundColor: colors.primaryContainer }}
             >
               <span
-                style={{
-                  fontSize: 12,
-                  color: "#ffffff",
-                  lineHeight: "12px",
-                }}
+                className="text-[12px] lg:text-[14px] leading-none"
+                style={{ color: "#ffffff" }}
               >
                 ☺
               </span>
@@ -217,7 +212,7 @@ export default function JoinRoomPage() {
 
         {/* ─── Form Card ─── */}
         <div
-          className="rounded-xl p-4 border flex flex-col gap-[14px]"
+          className="rounded-xl p-4 border flex flex-col gap-[14px] lg:col-start-2 lg:row-start-1"
           style={{
             backgroundColor: colors.surfaceContainerLow,
             borderColor: `${colors.outlineVariant}4D`,
@@ -391,7 +386,7 @@ export default function JoinRoomPage() {
         </div>
 
         {/* ─── Bottom Actions ─── */}
-        <div className="mt-2 flex flex-col gap-2">
+        <div className="mt-2 flex flex-col gap-2 lg:col-start-2 lg:row-start-2 lg:mt-0">
           {/* Enter Lobby (Primary CTA) */}
           <button
             type="button"

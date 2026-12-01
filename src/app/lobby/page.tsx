@@ -83,7 +83,7 @@ function LobbyContent() {
           borderBottomColor: colors.surfaceContainerHighest + "66",
         }}
       >
-        <div className="h-16 max-w-[448px] w-full mx-auto px-4 flex items-center justify-between">
+        <div className="h-16 max-w-[448px] lg:max-w-[1200px] w-full mx-auto px-4 flex items-center justify-between">
           {/* Brand Wordmark */}
           <div className="flex items-center">
             <span
@@ -171,8 +171,8 @@ function LobbyContent() {
       </header>
 
       {/* ─── MAIN CONTENT ─── */}
-      <main className="w-full overflow-y-auto px-4 pt-[76px] pb-6">
-        <div className="max-w-[448px] w-full mx-auto flex flex-col gap-4 relative">
+      <main className="w-full overflow-y-auto px-4 pt-[76px] pb-6 lg:min-h-screen lg:flex lg:flex-col lg:justify-center">
+        <div className="max-w-[448px] lg:max-w-[1000px] w-full mx-auto flex flex-col gap-4 relative lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
           {/* Top Ambient Crimson Glow */}
           <div
             className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 w-64 h-[120px] rounded-[128px] blur-2xl"
@@ -181,7 +181,7 @@ function LobbyContent() {
 
           {/* ─── 1. ROOM ACCESS CODE HERO CARD ─── */}
           <section
-            className="rounded-[16px] p-4 flex flex-col items-center border overflow-hidden relative mt-1"
+            className="rounded-[16px] p-4 flex flex-col items-center border overflow-hidden relative mt-1 lg:col-start-1 lg:row-start-1"
             style={{
               backgroundColor: colors.surfaceContainerLow,
               borderColor: colors.surfaceContainerHighest + "99",
@@ -208,11 +208,11 @@ function LobbyContent() {
             </span>
 
             <span
-              className="text-[36px] text-white mb-3"
+              className="text-[48px] text-white mb-3"
               style={{
                 fontFamily: typography.headlineLg.fontFamily,
-                letterSpacing: "1.5px",
-                lineHeight: "40px",
+                letterSpacing: "2px",
+                lineHeight: "52px",
               }}
             >
               {roomCode}
@@ -268,7 +268,7 @@ function LobbyContent() {
           <button
             type="button"
             onClick={handleHostControls}
-            className="w-full flex items-center justify-between p-3 rounded-[12px] border text-left transition-colors active:border-[#e50914]/40"
+            className="w-full flex items-center justify-between p-3 rounded-[12px] border text-left transition-colors active:border-[#e50914]/40 lg:col-start-1 lg:row-start-2"
             style={{
               backgroundColor: colors.surfaceContainerLow,
               borderColor: colors.surfaceContainerHighest + "99",
@@ -312,7 +312,7 @@ function LobbyContent() {
 
           {/* ─── 3. WATCH PARTY ATTENDEES (CINEMA ARMCHAIR SEATING) ─── */}
           <section
-            className="rounded-[16px] p-4 border overflow-hidden flex flex-col items-center"
+            className="rounded-[16px] p-4 border overflow-hidden flex flex-col items-center lg:col-start-2 lg:row-start-1 lg:row-span-2"
             style={{
               backgroundColor: colors.surfaceContainerLow,
               borderColor: colors.surfaceContainerHighest + "99",
@@ -562,7 +562,7 @@ function LobbyContent() {
           </section>
 
           {/* ─── 4. START SWIPING CTA ─── */}
-          <div className="flex flex-col gap-2 pt-1">
+          <div className="flex flex-col gap-2 pt-1 lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-[480px]">
             <button
               type="button"
               onClick={handleStartSwiping}
