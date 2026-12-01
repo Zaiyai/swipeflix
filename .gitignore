@@ -21,6 +21,17 @@ expo-env.d.ts
 # Metro
 .metro-health-check*
 
+# Next.js build output / traces (leftover from pre-Expo setup)
+.next/
+out/
+.turbo/
+.vercel/
+
+# logs & coverage
+*.log
+coverage/
+
+
 # debug
 npm-debug.*
 yarn-debug.*
