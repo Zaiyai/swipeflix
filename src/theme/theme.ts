@@ -59,17 +59,17 @@ export const colors = {
 };
 
 export const rounded = {
-  sm: 2, // 0.125rem ≈ 2px
-  DEFAULT: 4, // 0.25rem ≈ 4px
-  md: 6, // 0.375rem ≈ 6px
-  lg: 8, // 0.5rem ≈ 8px
-  xl: 12, // 0.75rem ≈ 12px
+  sm: 2,
+  DEFAULT: 4,
+  md: 6,
+  lg: 8,
+  xl: 12,
   full: 9999,
 };
 
 export const spacing = {
-  gutter: 16, // 1rem ≈ 16px (base font size)
-  gutterDesktop: 24, // 1.5rem
+  gutter: 16,
+  gutterDesktop: 24,
   margin: 16,
   marginTablet: 32,
   marginDesktop: 56,
@@ -80,84 +80,91 @@ export const spacing = {
   spaceXl: 40,
 };
 
-// Typography definitions – values are kept as strings for easy use with style sheets
+// Font family CSS variable references – loaded via next/font in layout.tsx
+export const fontFamily = {
+  bebas: 'var(--font-bebas-neue)',
+  spaceGrotesk: 'var(--font-space-grotesk)',
+  inter: 'var(--font-inter)',
+};
+
+// Typography definitions mapped to CSS font families
 export const typography = {
   displayHero: {
-    fontFamily: 'BebasNeue_400Regular',
+    fontFamily: fontFamily.bebas,
     fontSize: 72,
-    fontWeight: '400',
+    fontWeight: '400' as const,
     lineHeight: 72,
-    letterSpacing: 0.04,
+    letterSpacing: '0.04em',
   },
   displayHeroMobile: {
-    fontFamily: 'BebasNeue_400Regular',
+    fontFamily: fontFamily.bebas,
     fontSize: 44,
-    fontWeight: '400',
+    fontWeight: '400' as const,
     lineHeight: 46,
-    letterSpacing: 0.03,
+    letterSpacing: '0.03em',
   },
   headlineLg: {
-    fontFamily: 'BebasNeue_400Regular',
+    fontFamily: fontFamily.bebas,
     fontSize: 40,
-    fontWeight: '400',
+    fontWeight: '400' as const,
     lineHeight: 44,
-    letterSpacing: 0.03,
+    letterSpacing: '0.03em',
   },
   headlineLgMobile: {
-    fontFamily: 'BebasNeue_400Regular',
+    fontFamily: fontFamily.bebas,
     fontSize: 28,
-    fontWeight: '400',
+    fontWeight: '400' as const,
     lineHeight: 32,
-    letterSpacing: 0.02,
+    letterSpacing: '0.02em',
   },
   headlineMd: {
-    fontFamily: 'SpaceGrotesk_700Bold',
+    fontFamily: fontFamily.spaceGrotesk,
     fontSize: 22,
-    fontWeight: '700',
+    fontWeight: '700' as const,
     lineHeight: 28,
-    letterSpacing: -0.01,
+    letterSpacing: '-0.01em',
   },
   headlineSm: {
-    fontFamily: 'SpaceGrotesk_600SemiBold',
+    fontFamily: fontFamily.spaceGrotesk,
     fontSize: 18,
-    fontWeight: '600',
+    fontWeight: '600' as const,
     lineHeight: 24,
-    letterSpacing: 0,
+    letterSpacing: '0',
   },
   bodyLg: {
-    fontFamily: 'Inter_400Regular',
+    fontFamily: fontFamily.inter,
     fontSize: 16,
-    fontWeight: '400',
+    fontWeight: '400' as const,
     lineHeight: 24,
-    letterSpacing: 0,
+    letterSpacing: '0',
   },
   bodyMd: {
-    fontFamily: 'Inter_400Regular',
+    fontFamily: fontFamily.inter,
     fontSize: 14,
-    fontWeight: '400',
+    fontWeight: '400' as const,
     lineHeight: 20,
-    letterSpacing: 0,
+    letterSpacing: '0',
   },
   bodySm: {
-    fontFamily: 'Inter_400Regular',
+    fontFamily: fontFamily.inter,
     fontSize: 12,
-    fontWeight: '400',
+    fontWeight: '400' as const,
     lineHeight: 16,
-    letterSpacing: 0.01,
+    letterSpacing: '0.01em',
   },
   labelMd: {
-    fontFamily: 'SpaceGrotesk_700Bold',
+    fontFamily: fontFamily.spaceGrotesk,
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '700' as const,
     lineHeight: 16,
-    letterSpacing: 0.06,
+    letterSpacing: '0.06em',
   },
   labelSm: {
-    fontFamily: 'SpaceGrotesk_600SemiBold',
+    fontFamily: fontFamily.spaceGrotesk,
     fontSize: 10,
-    fontWeight: '600',
+    fontWeight: '600' as const,
     lineHeight: 12,
-    letterSpacing: 0.08,
+    letterSpacing: '0.08em',
   },
 };
 

@@ -4,7 +4,7 @@ Tinder, but for picking a movie with your friends.
 
 Everyone in a lobby swipes through the same set of trending movies. Swipe right if you'd watch it, left if not. The moment the group agrees on a movie, it shows up on everyone's screen.
 
-Built with React Native (Expo) for **web, Android and iOS** from a single codebase.
+A web app built with **Next.js** (App Router and TypeScript).
 
 > **Status:** Design phase. See [CONTEXT.md](./CONTEXT.md) for all decisions made so far.
 
@@ -20,8 +20,9 @@ Built with React Native (Expo) for **web, Android and iOS** from a single codeba
 
 | Layer | Choice |
 |---|---|
-| App | React Native, Expo (managed), Expo Router |
-| Gestures | react-native-gesture-handler, react-native-reanimated |
+| App | Next.js (App Router), TypeScript |
+| Styling | Tailwind CSS with tokens from [DESIGN.md](./DESIGN.md) |
+| Gestures | Pointer Events and CSS transforms/transitions |
 | Backend | Supabase (Realtime, Presence, Postgres with RLS, anonymous auth) |
 | Server logic | Supabase Edge Functions (TMDB fetch, deck building, limit enforcement) |
 | Match detection | Postgres function or trigger (server-side, atomic) |
@@ -29,28 +30,27 @@ Built with React Native (Expo) for **web, Android and iOS** from a single codeba
 
 ## Getting started
 
-> The project isn't scaffolded yet. These are the intended steps.
+> The backend isn't wired up yet. These are the intended steps.
 
 ```bash
-# Create the Expo app
-npx create-expo-app swipeflix
+# Create the Next.js app
+npx create-next-app@latest swipeflix
 cd swipeflix
 
 # Install core dependencies
-npx expo install react-native-gesture-handler react-native-reanimated expo-router
 npm install @supabase/supabase-js
 
 # Run
-npx expo start        # then press w (web), a (Android) or i (iOS)
+npm run dev        # then open http://localhost:3000
 ```
 
 ### Environment
 
-Create a `.env` file for the client:
+Create a `.env.local` file for the client:
 
 ```
-EXPO_PUBLIC_SUPABASE_URL=your-project-url
-EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+NEXT_PUBLIC_SUPABASE_URL=your-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 ```
 
 The TMDB API key is **never** put in the client. Store it as a Supabase Edge Function secret:
@@ -62,21 +62,22 @@ supabase secrets set TMDB_API_KEY=your-tmdb-key
 ## Planned structure
 
 ```
-app/                 Expo Router screens (home, lobby, game, results)
-components/          Swipe card, flip card, player list
-lib/                 Supabase client, hooks
+src/app/            Next.js App Router pages (home, lobby, game, results)
+src/components/     Swipe card, flip card, player list
+src/theme/          Design tokens and theme provider
+src/lib/            Supabase client, hooks
 supabase/
-  functions/         Edge Functions (create-game, start-game)
-  migrations/        Tables, RLS policies, match-detection function
+  functions/        Edge Functions (create-game, start-game)
+  migrations/       Tables, RLS policies, match-detection function
 ```
 
 ## Roadmap
 
-- [ ] Scaffold Expo app and Supabase project
+- [ ] Scaffold Next.js app and Supabase project
 - [ ] Database schema and RLS policies
 - [ ] Lobby: create, join by code, presence
 - [ ] Edge Function: build deck from TMDB trending
-- [ ] Swipe card UI with flip, working on touch and mouse
+- [ ] Swipe card UI with flip, working with pointer, touch and mouse input
 - [ ] Match detection and end-of-game logic
 - [ ] Result screen
 - [ ] Resolve open questions in CONTEXT.md (ties, backgrounding grace period, minimum players)
