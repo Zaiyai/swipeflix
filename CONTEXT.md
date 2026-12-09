@@ -30,7 +30,7 @@ Swipeflix is a Tinder-style movie matchmaking game for groups of friends. Everyo
 | Dropouts | A player who leaves or goes idle is dropped from the "all" count. Unanimity is calculated over remaining active players |
 | Host role | The host only configures and starts. Once started, the game runs without them, so host dropout does not matter |
 | Joining | Room code plus nickname. No accounts |
-| Identity | Supabase anonymous auth. The anonymous user ID persists so a refresh or app restart can rejoin |
+| Identity | App-managed guest identity. The server creates a random player ID and persists it in a secure cookie so a refresh or app restart can rejoin |
 
 ## UX decisions
 
@@ -42,12 +42,12 @@ Swipeflix is a Tinder-style movie matchmaking game for groups of friends. Everyo
 
 - **Client:** Next.js web app using the App Router and TypeScript.
 - **Gestures and animation:** Pointer Events and CSS transforms/transitions, working with mouse, trackpad and touch.
-- **Backend:** Supabase.
-  - Realtime and Presence for lobby membership, vote events and active-player tracking.
-  - Anonymous auth for guest identity.
-  - Postgres with Row Level Security so each player can only write their own votes.
-  - Edge Functions hold the TMDB API key, call TMDB trending, build the deck and enforce the movie limit.
-  - Match detection runs server-side in Postgres (a function or trigger), so it is atomic and not cheatable.
+- **Backend:** Neon Postgres with the Next.js server layer.
+  - Neon stores lobbies, players, decks, votes and match state.
+  - The Next.js server creates guest identities and persists them in secure cookies; there are no user accounts.
+  - Server-side route handlers hold the TMDB API key, call TMDB trending, build the deck and enforce the movie limit.
+  - Match detection runs server-side in Postgres (a transaction, function or trigger), so it is atomic and not cheatable.
+  - Lobby membership and vote updates need an application transport such as polling or server-sent events; Neon is the database, not a Realtime/Presence service.
 - **Movie data:** TMDB trending, no filters. TMDB attribution is required in the app.
 
 ## Distribution
